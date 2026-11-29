@@ -1,0 +1,4 @@
+[32mINFO    [0m core.base_page:base_page.py:25 Открываем http://www.uitestingplayground.com/dynamicid
+[32mINFO    [0m core.base_page:base_page.py:35 Клик по ('xpath', "//button[text()='Button with Dynamic ID']")
+[32mINFO    [0m core.base_page:base_page.py:25 Открываем http://www.uitestingplayground.com/dynamicid
+[32mINFO    [0m core.base_page:base_page.py:35 Клик по ('xpath', "//button[text()='Button with Dynamic ID']")

@@ -20,11 +20,11 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, settings.timeout)
 
-    @allure.step("Открыть страницу {self.PATH}")
     def open(self):
         url = f"{settings.base_url}{self.PATH}"
         log.info("Открываем %s", url)
-        self.driver.get(url)
+        with allure.step(f"Открыть страницу {url}"):
+            self.driver.get(url)
         return self
 
     def find(self, locator) -> WebElement:

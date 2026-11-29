@@ -1,0 +1,3 @@
+[32mINFO    [0m core.base_page:base_page.py:25 Открываем http://www.uitestingplayground.com/textinput
+[32mINFO    [0m core.base_page:base_page.py:40 Ввод 'My Button' в ('id', 'newButtonName')
+[32mINFO    [0m core.base_page:base_page.py:35 Клик по ('id', 'updatingButton')
