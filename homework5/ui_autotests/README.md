@@ -2,7 +2,7 @@
 
 Тестируемый сайт: http://www.uitestingplayground.com/home
 
-**Стек:** Python 3.10+, Selenium 4, pytest.
+**Стек:** Python 3.10+, Selenium 4, pytest, Allure
 
 ---
 
@@ -69,6 +69,13 @@ text_input_page.open().set_button_name("My Button").click_button()
 Фикстуры создают драйвер и объекты страниц и передают их в тесты. Драйвер закрывается автоматически после каждого теста (`yield` + `quit()`).
 
 ---
+
+### 6. Просмотр allure отчётности
+
+```console
+allure generate allure-results -o allure-report --clean
+allure open allure-report
+```
 
 ## Установка и запуск
 

@@ -9,7 +9,7 @@ class Settings:
         if cls._instance is None:
             inst = super().__new__(cls)
             inst.base_url = os.getenv("BASE_URL", "http://www.uitestingplayground.com")
-            inst.browser = os.getenv("BROWSER", "chrome")
+            inst.browser = os.getenv("BROWSER", "edge")
             inst.headless = os.getenv("HEADLESS", "true").lower() == "true"
             inst.timeout = int(os.getenv("TIMEOUT", "10"))
             cls._instance = inst

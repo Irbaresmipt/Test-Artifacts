@@ -1,5 +1,8 @@
-"""Базовый Page Object: общие действия и явные ожидания (инкапсуляция Selenium)."""
+"""Базовый Page Object: общие действия и явные ожидания.
+Шаги оформлены декоратором allure.step (паттерн Decorator) — они попадают в отчёт."""
 import logging
+
+import allure
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
@@ -17,6 +20,7 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, settings.timeout)
 
+    @allure.step("Открыть страницу {self.PATH}")
     def open(self):
         url = f"{settings.base_url}{self.PATH}"
         log.info("Открываем %s", url)
@@ -26,19 +30,23 @@ class BasePage:
     def find(self, locator) -> WebElement:
         return self.wait.until(EC.visibility_of_element_located(locator))
 
+    @allure.step("Клик по элементу {locator}")
     def click(self, locator):
         log.info("Клик по %s", locator)
         self.wait.until(EC.element_to_be_clickable(locator)).click()
 
+    @allure.step("Ввести '{text}' в поле {locator}")
     def type_text(self, locator, text: str):
         log.info("Ввод '%s' в %s", text, locator)
         el = self.find(locator)
         el.clear()
         el.send_keys(text)
 
+    @allure.step("Получить текст элемента {locator}")
     def get_text(self, locator) -> str:
         return self.find(locator).text
 
+    @allure.step("Принять alert")
     def accept_alert(self) -> str:
         alert = self.wait.until(EC.alert_is_present())
         text = alert.text
